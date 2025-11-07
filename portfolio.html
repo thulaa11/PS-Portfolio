@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Management | Thulanachaly Aravinthan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Electric Purple & Blue Theme */
+        :root {
+            --primary: #0f0f23;
+            --secondary: #1a1a2e;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-secondary: #ec4899;
+            --text: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --card-bg: rgba(30, 30, 46, 0.8);
+            --glass: rgba(255, 255, 255, 0.05);
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        .light-mode {
+            --primary: #ff6b35;
+            --secondary: #f7931e;
+            --accent: #2ecc71;
+            --accent-light: #27ae60;
+            --accent-secondary: #f7931e;
+            --text: #444;
+            --text-secondary: #666;
+            --card-bg: #f8f9fa;
+            --glass: rgba(0, 0, 0, 0.05);
+            --shadow: rgba(0, 0, 0, 0.1);
+            --dark: #333;
+            --light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: radial-gradient(ellipse at top, #1a1a2e, #0f0f23),
+                        radial-gradient(ellipse at bottom, #16213e, #0f0f23);
+            background-attachment: fixed;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(15, 15, 35, 0.8);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        header.scrolled {
+            padding: 1rem 0;
+            background: rgba(15, 15, 35, 0.95);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-light);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 20px;
+            padding: 8px 12px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            background-color: rgba(126, 87, 194, 0.2);
+            transform: rotate(20deg) scale(1.1);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            padding: 70px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--light);
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Enhancements: Scroll progress, fade-in, scroll-to-top */
+        .scroll-progress { position: fixed; top: 0; left: 0; width: 0%; height: 3px; background: linear-gradient(90deg, var(--accent), var(--light)); z-index: 10000; transition: width 0.1s ease; }
+        .fade-in { opacity: 0; transform: translateY(24px); transition: all 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .scroll-to-top { position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px; background-color: var(--accent); color: #fff; border: none; border-radius: 50%; cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: 0 5px 15px var(--shadow); z-index: 999; transition: all 0.3s ease; }
+        .scroll-to-top.show { display: flex; }
+        .scroll-to-top:hover { transform: translateY(-4px); background-color: var(--primary); }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px var(--shadow);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* ===== PORTFOLIO MANAGEMENT PAGE SPECIFIC STYLES ===== */
+        .hero {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(126, 87, 194, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+        }
+
+        /* Guide Content */
+        .guide-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .guide-section {
+            margin-bottom: 40px;
+        }
+
+        .guide-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow);
+        }
+
+        .guide-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+        }
+
+        .guide-card h3 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .key-points {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .key-points li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .key-points li:before {
+            content: '✓';
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .highlight-box h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+
+        /* Portfolio Types Grid */
+        .portfolio-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .portfolio-type-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        .portfolio-type-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+        }
+
+        .portfolio-type-card h4 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .portfolio-type-card p {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        /* Platform Cards */
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .platform-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow);
+        }
+
+        .platform-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .platform-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+
+        .platform-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Best Practices */
+        .best-practices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .practice-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 4px solid var(--accent);
+        }
+
+        .practice-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+        }
+
+        .practice-card h4 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .practice-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+         /* Takeaways Section */
+        .takeaways-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .takeaway-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .takeaway-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.3);
+            border-color: var(--accent);
+        }
+
+        .takeaway-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .takeaway-card:hover .takeaway-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .takeaway-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .takeaway-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .action-buttons {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        /* Image Gallery Section */
+        .gallery-section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            aspect-ratio: 1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.8), rgba(236, 72, 153, 0.8));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .portfolio-types,
+            .platforms-grid,
+            .best-practices,
+            .takeaways-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="images/profilepic.jpg" alt="Logo" class="logo-img">
+                    <span>PS Portfolio</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html#journey">Home</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Portfolio Management</h1>
+                <p>Learn how to showcase your skills, work, and achievements in a clear and professional way</p>
+                <a href="#key-takeaways" class="btn btn-primary">
+                        <i class="fas fa-lightbulb"></i>
+                        Key Takeaways
+                    </a>
+                    <a href="#platforms" class="btn btn-outline">
+                        <i class="fas fa-check-circle"></i>
+                        Online Platforms
+                    </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Management Content -->
+    <section id="portfolio-management">
+        <div class="container">
+            <div class="guide-container">
+                <!-- Key Points -->
+                <div class="guide-section">
+                    <div class="section-title">
+                        <h2>Key Points</h2>
+                    </div>
+                    <div class="guide-card">
+                        <h3><i class="fas fa-key"></i> Portfolio Management Essentials</h3>
+                        <ul class="key-points">
+                            <li>This session explained how to manage a portfolio to show your skills, work, and achievements in a clear and professional way</li>
+                            <li>It covered different types of portfolios, how to build a strong assessment portfolio, and how to use online tools to create digital portfolios</li>
+                            <li>Practical tasks, like organizing portfolio items and choosing content for specific jobs or schools, helped me practice and improve my skills</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Uses of a Portfolio -->
+                <div class="guide-section">
+                    <div class="guide-card">
+                        <h3><i class="fas fa-briefcase"></i> Uses of a Portfolio</h3>
+                        <p>A portfolio is a powerful tool that serves multiple purposes in professional and educational contexts.</p>
+                        
+                        <div class="highlight-box">
+                            <h4>Professional Applications</h4>
+                            <ul class="key-points">
+                                <li><strong>Stronger Job Applications:</strong> Shows examples of your work, like projects or designs, along with your CV</li>
+                                <li><strong>Career Advancement:</strong> Helps you get better jobs or promotions by presenting your best achievements to employers</li>
+                                <li><strong>Creative Fields:</strong> For art, design, or writing, shows your style and skills to attract clients or companies</li>
+                                <li><strong>Entrepreneurship:</strong> Shows investors your abilities if you start a business</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="highlight-box">
+                            <h4>Educational Applications</h4>
+                            <ul class="key-points">
+                                <li><strong>Learning Progress:</strong> Tracks your progress, showing teachers or schools what you have learned and achieved</li>
+                                <li><strong>Career Transition:</strong> Helps when changing careers by showing skills that work in new jobs</li>
+                                <li><strong>Academic Applications:</strong> Demonstrates capabilities for school or university admissions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Types of Portfolios -->
+                <div class="guide-section">
+                    <div class="guide-card">
+                        <h3><i class="fas fa-folder-open"></i> Types of Portfolios</h3>
+                        <p>Understanding different portfolio types helps you choose the right approach for your specific needs and goals.</p>
+                        
+                        <div class="portfolio-types">
+                            <div class="portfolio-type-card">
+                                <h4><i class="fas fa-palette"></i> Personal Portfolio</h4>
+                                <p>A collection of your creative work, like drawings, designs, or stories, to show your unique style and skills.</p>
+                                <p><strong>Best for:</strong> Artists, designers, writers, and creatives</p>
+                            </div>
+                            
+                            <div class="portfolio-type-card">
+                                <h4><i class="fas fa-user-tie"></i> Career/Dossier Portfolio</h4>
+                                <p>Includes your CV, cover letter, and work experience to help you apply for jobs or get promotions.</p>
+                                <p><strong>Best for:</strong> Job seekers and professionals seeking advancement</p>
+                            </div>
+                            
+                            <div class="portfolio-type-card">
+                                <h4><i class="fas fa-building"></i> Employment Portfolio</h4>
+                                <p>A comprehensive set of documents, like reports or projects, to show how valuable you are at work.</p>
+                                <p><strong>Best for:</strong> Demonstrating workplace value and accomplishments</p>
+                            </div>
+                            
+                            <div class="portfolio-type-card">
+                                <h4><i class="fas fa-graduation-cap"></i> Assessment Portfolio</h4>
+                                <p>Shows your learning progress over time, used in schools to prove what you have studied and achieved.</p>
+                                <p><strong>Best for:</strong> Students and educational purposes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Creating an Assessment Portfolio -->
+                <div class="guide-section">
+                    <div class="guide-card">
+                        <h3><i class="fas fa-tasks"></i> Creating an Assessment Portfolio</h3>
+                        <p>Building a strong assessment portfolio requires careful planning and organization.</p>
+                        
+                        <div class="best-practices">
+                            <div class="practice-card">
+                                <h4><i class="fas fa-bullseye"></i> Define Purpose</h4>
+                                <p>Decide the purpose of your portfolio, like applying for a job or showing school progress, and choose content that fits what the audience wants.</p>
+                            </div>
+                            
+                            <div class="practice-card">
+                                <h4><i class="fas fa-edit"></i> Choose Format</h4>
+                                <p>Choose a format, like a physical folder or an online website, and collect items such as school certificates, work projects, or your CV.</p>
+                            </div>
+                            
+                            <div class="practice-card">
+                                <h4><i class="fas fa-sitemap"></i> Organize Content</h4>
+                                <p>Organize your portfolio with clear sections, like an introduction, CV, projects, and certificates, and add a table of contents to make it easy to read.</p>
+                            </div>
+                            
+                            <div class="practice-card">
+                                <h4><i class="fas fa-comment-alt"></i> Explain Items</h4>
+                                <p>Explain each item briefly to show why it matters, keep the portfolio neat and professional, and update it regularly with new work or achievements.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Online Portfolio Platforms -->
+                <div class="guide-section" id="platforms">
+                    <div class="guide-card">
+                        <h3><i class="fas fa-globe"></i> Online Portfolio Platforms</h3>
+                        <p>Digital platforms make it easy to create, share, and update your portfolio with a global audience.</p>
+                        
+                        <div class="platforms-grid">
+                            <div class="platform-card">
+                                <div class="platform-icon">
+                                    <i class="fab fa-linkedin"></i>
+                                </div>
+                                <h4>LinkedIn</h4>
+                                <p>A website for professionals to share work experience, skills, and projects, like videos or presentations, with employers.</p>
+                            </div>
+                            
+                            <div class="platform-card">
+                                <div class="platform-icon">
+                                    <i class="fab fa-behance"></i>
+                                </div>
+                                <h4>Behance</h4>
+                                <p>A platform for creative people, like artists or designers, to show their work, such as logos, photos, or illustrations.</p>
+                            </div>
+                            
+                            <div class="platform-card">
+                                <div class="platform-icon">
+                                    <i class="fas fa-blog"></i>
+                                </div>
+                                <h4>WordPress/Wix/Squarespace</h4>
+                                <p>Tools to build your own website for a portfolio, where you can design it to look professional and unique.</p>
+                            </div>
+                            
+                            <div class="platform-card">
+                                <div class="platform-icon">
+                                    <i class="fab fa-github"></i>
+                                </div>
+                                <h4>GitHub Pages</h4>
+                                <p>A website for coders to share programming projects, like apps or websites, and show their coding skills to employers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Best Practices for Portfolio Management -->
+                <div class="guide-section">
+                    <div class="guide-card">
+                        <h3><i class="fas fa-star"></i> Best Practices for Portfolio Management</h3>
+                        <p>Follow these guidelines to create and maintain an effective portfolio that showcases your abilities.</p>
+                        
+                        <div class="best-practices">
+                            <div class="practice-card">
+                                <h4><i class="fas fa-trophy"></i> Showcase Best Work</h4>
+                                <p>Choose your best work and show clear results, like a project that saved money or a design that won an award, to impress your audience.</p>
+                            </div>
+                            
+                            <div class="practice-card">
+                                <h4><i class="fas fa-chart-line"></i> Self-Reflection</h4>
+                                <p>Write about your strengths and areas to improve, which shows you understand yourself and want to grow, making your portfolio stronger.</p>
+                            </div>
+                            
+                            <div class="practice-card">
+                                <h4><i class="fas fa-comments"></i> Seek Feedback</h4>
+                                <p>Ask friends, teachers, or colleagues for feedback to make your portfolio better, and practice explaining your work to others.</p>
+                            </div>
+                            
+                            <div class="practice-card">
+                                <h4><i class="fas fa-shield-alt"></i> Security & Backup</h4>
+                                <p>Keep personal information safe by only sharing what's needed, and save copies of your digital portfolio to avoid losing your work.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Takeaways -->
+                <div class="guide-section" id="key-takeaways">
+                    <div class="section-title">
+                        <h2>Key Takeaways</h2>
+                    </div>
+                    
+                    <div class="takeaways-container">
+                        <div class="takeaway-card">
+                            <div class="takeaway-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h4>Showcase Skills Effectively</h4>
+                            <p>I learned that a portfolio is a great way to show my skills and work to employers, schools, or clients in a clear and organized way.</p>
+                        </div>
+                        
+                        <div class="takeaway-card">
+                            <div class="takeaway-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <h4>Choose the Right Type</h4>
+                            <p>Knowing different types of portfolios helps me choose the right one for my goals, like a job or school application.</p>
+                        </div>
+                        
+                        <div class="takeaway-card">
+                            <div class="takeaway-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <h4>Professional Presentation</h4>
+                            <p>Building a professional portfolio with clear sections and explanations makes me look more prepared and serious about my work.</p>
+                        </div>
+                        
+                        <div class="takeaway-card">
+                            <div class="takeaway-icon">
+                                <i class="fas fa-share-alt"></i>
+                            </div>
+                            <h4>Global Accessibility</h4>
+                            <p>Using online platforms like LinkedIn or Behance makes it easy to share my portfolio with people anywhere in the world.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="www.linkedin.com/in/thulaanchaly-aravinthan-ba1139368"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/thulaa11"><i class="fab fa-github"></i></a>
+            </div>
+            <p class="copyright">&copy; 2025 Thulanachaly Aravinthan. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenu.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        function updateThemeIcons(isLight) {
+            if (isLight) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        }
+        
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            updateThemeIcons(isLight);
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        }
+        
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            updateThemeIcons(true);
+        }
+        
+        themeToggle.addEventListener('click', toggleTheme);
+        
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            scrollProgress.style.width = scrolled + '%';
+        });
+
+        // Fade-in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('section, .guide-card, .portfolio-type-card, .platform-card, .practice-card, .takeaway-card').forEach(el => {
+            el.classList.add('fade-in');
+            observer.observe(el);
+        });
+
+        // Scroll to Top
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) scrollToTopBtn.classList.add('show'); else scrollToTopBtn.classList.remove('show');
+        });
+        scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                    const icon = mobileMenu.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Writing Etiquette | Thulanachaly Aravinthan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Electric Purple & Blue Theme */
+        :root {
+            --primary: #0f0f23;
+            --secondary: #1a1a2e;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-secondary: #ec4899;
+            --text: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --card-bg: rgba(30, 30, 46, 0.8);
+            --glass: rgba(255, 255, 255, 0.05);
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        .light-mode {
+            --primary: #ff6b35;
+            --secondary: #f7931e;
+            --accent: #2ecc71;
+            --accent-light: #27ae60;
+            --accent-secondary: #f7931e;
+            --text: #444;
+            --text-secondary: #666;
+            --card-bg: #f8f9fa;
+            --glass: rgba(0, 0, 0, 0.05);
+            --shadow: rgba(0, 0, 0, 0.1);
+            --dark: #333;
+            --light: #f8f9fa;
+        }
+
+        .light-mode body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: radial-gradient(ellipse at top, #1a1a2e, #0f0f23),
+                        radial-gradient(ellipse at bottom, #16213e, #0f0f23);
+            background-attachment: fixed;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(15, 15, 35, 0.8);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        header.scrolled {
+            padding: 1rem 0;
+            background: rgba(15, 15, 35, 0.95);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-light);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 20px;
+            padding: 8px 12px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            background-color: rgba(126, 87, 194, 0.2);
+            transform: rotate(20deg) scale(1.1);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Buttons */
+        /* Buttons - Bright and High Contrast */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            color: white !important;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+            color: white !important;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white !important;
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 70px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Progress & Scroll to Top */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+            z-index: 10000;
+            transition: width 0.1s ease;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px var(--shadow);
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-to-top.show {
+            display: flex;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px var(--shadow);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* ===== EMAIL ETIQUETTE PAGE SPECIFIC STYLES ===== */
+        .hero {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(126, 87, 194, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--text) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+        }
+
+        /* Guide Content */
+        .guide-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .guide-section {
+            margin-bottom: 40px;
+        }
+
+        .guide-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow);
+        }
+
+        .guide-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+        }
+
+        .guide-card h3 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .key-points {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .key-points li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .key-points li:before {
+            content: '✓';
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .highlight-box h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+
+        /* Email Basics */
+        .email-basics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .basic-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .basic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        .basic-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+        }
+
+        .basic-card h4 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .basic-card p {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        /* Email Scenarios */
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .scenario-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow);
+        }
+
+        .scenario-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .scenario-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--light);
+            text-align: center;
+        }
+
+        .scenario-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        /* Jumbled Email Activity */
+        .activity-container {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .activity-container h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--light);
+        }
+
+        .activity-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .activity-step {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .activity-step h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .activity-step p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Etiquette Tips */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .tip-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .tip-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+        }
+
+        .tip-card h4 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .tip-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Takeaways Section */
+        .takeaways-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .takeaway-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .takeaway-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow);
+        }
+
+        .takeaway-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .takeaway-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+
+        .takeaway-card p {
+            color: var(--text-secondary);
+        }
+
+        .action-buttons {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Image Gallery */
+        .gallery-section {
+            padding: 6rem 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            aspect-ratio: 1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.8), rgba(236, 72, 153, 0.8));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .email-basics,
+            .scenarios-grid,
+            .activity-steps,
+            .tips-grid,
+            .takeaways-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .activity-container {
+                padding: 20px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="images/profilepic.jpg" alt="Logo" class="logo-img">
+                    <span>PS Portfolio</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html#journey">Home</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                    <h1>Email Writing Etiquette</h1>
+                    <p>Learn the art of crafting clear, polite, and impactful emails that leave a lasting professional impression in both workplace and personal communication.</p>
+                <div class="hero-buttons">
+                    <a href="#key-takeaways" class="btn btn-primary">
+                        <i class="fas fa-lightbulb"></i>
+                        Key Takeaways
+                    </a>
+                    <a href="#scenarios" class="btn btn-outline">
+                        <i class="fas fa-envelope"></i>
+                        Email Scenarios
+                    </a>
+                    <a href="index.html" class="btn btn-outline">
+                        <i class="fas fa-home"></i>
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email Etiquette Content -->
+    <section id="email-etiquette">
+        <div class="container">
+            <div class="guide-container">
+                <!-- Key Points -->
+                <div class="guide-section">
+                    <div class="section-title">
+                        <h2>Key Points</h2>
+                    </div>
+                   <div class="guide-card">
+    <h3><i class="fas fa-key"></i> Email Etiquette Overview</h3>
+    <ul class="key-points">
+        <li>This session helped me learn how to write polite and professional emails that create a positive impression.</li>
+        <li>I discovered how to organize emails properly, choose the right tone for different people, and practice writing messages for real-life situations.</li>
+        <li>Fun activities like fixing mixed-up emails and writing for specific cases made it easier to understand how to communicate clearly and professionally.</li>
+    </ul>
+</div>
+
+                </div>
+
+                <!-- Email Writing Basics -->
+                <div class="guide-section">
+                    <div class="guide-card">
+                       <h3><i class="fas fa-envelope"></i> Email Writing Basics</h3>
+<p>Understanding the fundamentals of email writing helps you create messages that are professional, polite, and easy to understand.</p>
+
+<div class="email-basics">
+    <div class="basic-card">
+        <h4><i class="fas fa-heading"></i> Clear Subject Line</h4>
+        <p>Use a short and clear subject line that immediately tells the reader what the email is about, such as "Meeting Request" or "Follow-Up on Project." A well-written subject helps the recipient prioritize and respond quickly.</p>
+    </div>
+    
+    <div class="basic-card">
+        <h4><i class="fas fa-layer-group"></i> Standard Format</h4>
+        <p>Follow a proper structure: begin with a greeting, provide an introduction, explain your main message, close politely, and include your name or signature. A consistent format ensures clarity and professionalism.</p>
+    </div>
+    
+    <div class="basic-card">
+        <h4><i class="fas fa-user-tie"></i> Appropriate Tone</h4>
+        <p>Select your tone based on the situation and audience. Use a formal tone for work emails (e.g., “Dear Mr. Smith”) and a warm, friendly tone for personal emails (e.g., “Hi Sarah”). Adapting tone builds stronger communication.</p>
+    </div>
+    
+    <div class="basic-card">
+        <h4><i class="fas fa-spell-check"></i> Proofreading</h4>
+        <p>Review your email for spelling, grammar, and punctuation errors before sending. Well-edited emails reflect attention to detail and professionalism, while careless mistakes can affect your credibility.</p>
+    </div>
+</div>
+</div>
+</div>
+
+<!-- Email Scenarios -->
+<div class="guide-section" id="scenarios">
+    <div class="guide-card">
+        <h3><i class="fas fa-scroll"></i> Email Scenarios</h3>
+        <p>Exploring different email situations helps you adapt your writing style for a wide range of professional and personal communications.</p>
+        
+        <div class="scenarios-grid">
+            <div class="scenario-card">
+                <div class="scenario-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h4>Thank You Email</h4>
+                <p>I composed a thank-you email to a professional contact after a networking event, highlighting specific insights I gained and expressing genuine appreciation.</p>
+            </div>
+            
+            <div class="scenario-card">
+                <div class="scenario-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h4>Job Application Follow-Up</h4>
+                <p>I practiced writing a polite follow-up email after an interview, reaffirming my interest in the role and thanking the interviewer for their time.</p>
+            </div>
+            
+            <div class="scenario-card">
+                <div class="scenario-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h4>Informal Invitation</h4>
+                <p>I created a friendly invitation email for a social gathering, including clear details such as date, time, location, and what guests should bring.</p>
+            </div>
+            
+            <div class="scenario-card">
+                <div class="scenario-icon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <h4>Request for Information</h4>
+                <p>I wrote to a resort inquiring about cabin availability, pricing, and available activities, ensuring the message was polite, clear, and concise.</p>
+            </div>
+            
+            <div class="scenario-card">
+                <div class="scenario-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h4>Apology Email</h4>
+                <p>I drafted an apology email addressing an error in a work project, taking responsibility, explaining the issue, and suggesting solutions to correct it.</p>
+            </div>
+            
+            <div class="scenario-card">
+                <div class="scenario-icon">
+                    <i class="fas fa-business-time"></i>
+                </div>
+                <h4>Formal Business Communication</h4>
+                <p>I wrote to a client about a delayed product delivery, apologizing for the inconvenience, providing the revised delivery date, and maintaining professionalism throughout.</p>
+            </div>
+            
+            <div class="scenario-card">
+                <div class="scenario-icon">
+                    <i class="fas fa-comment-alt"></i>
+                </div>
+                <h4>Feedback Email</h4>
+                <p>I sent constructive feedback to customer support about a damaged product, politely requesting a replacement or refund and describing the issue clearly.</p>
+            </div>
+            
+            <div class="scenario-card">
+                <div class="scenario-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h4>Condolences Email</h4>
+                <p>I wrote a heartfelt message to a colleague expressing sympathy for their loss, offering kind words and emotional support in a sensitive manner.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Jumbled Email Activity -->
+<div class="guide-section">
+    <div class="guide-card">
+        <h3><i class="fas fa-puzzle-piece"></i> Jumbled Email Activity</h3>
+        <p>This interactive activity helped me strengthen my understanding of email structure, organization, and tone through practical application.</p>
+        
+        <div class="activity-container">
+            <h3>Time-Off Request Email Activity</h3>
+            <div class="activity-steps">
+                <div class="activity-step">
+                    <h4>1. Formal Request</h4>
+                    <p>Start with a clear and respectful request stating the reason for your time off.</p>
+                </div>
+                
+                <div class="activity-step">
+                    <h4>2. Specific Dates</h4>
+                    <p>Provide accurate and specific dates for your requested leave period.</p>
+                </div>
+                
+                <div class="activity-step">
+                    <h4>3. Work Status</h4>
+                    <p>Inform your manager that your work has been completed or properly delegated before your leave.</p>
+                </div>
+                
+                <div class="activity-step">
+                    <h4>4. Apology</h4>
+                    <p>Offer a brief apology for any inconvenience your absence might cause.</p>
+                </div>
+                
+                <div class="activity-step">
+                    <h4>5. Process Inquiry</h4>
+                    <p>Politely ask about the procedure or approval steps for your leave request.</p>
+                </div>
+                
+                <div class="activity-step">
+                    <h4>6. Gratitude</h4>
+                    <p>Show appreciation for the recipient’s time and consideration of your request.</p>
+                </div>
+                
+                <div class="activity-step">
+                    <h4>7. Closing</h4>
+                    <p>End your email with a professional closing remark such as “Kind regards.”</p>
+                </div>
+                
+                <div class="activity-step">
+                    <h4>8. Signature</h4>
+                    <p>Include your full name and contact details to maintain professionalism.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="highlight-box">
+            <h4>Learning Outcome</h4>
+            <p>This activity improved my ability to organize emails logically and use a professional tone. By reordering mixed-up email sections, I learned how to create a clear and polished time-off request email suitable for the workplace.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Email Etiquette Tips -->
+<div class="guide-section">
+    <div class="guide-card">
+        <h3><i class="fas fa-lightbulb"></i> Email Etiquette Tips</h3>
+        <p>Applying these essential tips ensures your emails are respectful, polished, and make a positive impression.</p>
+        
+        <div class="tips-grid">
+            <div class="tip-card">
+                <h4><i class="fas fa-user-circle"></i> Appropriate Greeting</h4>
+                <p>Begin with a suitable greeting, such as “Dear [Name]” for formal situations or “Hi [Name]” for informal communication, to set the right tone.</p>
+            </div>
+            
+            <div class="tip-card">
+                <h4><i class="fas fa-compress-alt"></i> Concise Content</h4>
+                <p>Be brief and to the point. Focus on key information so the reader can quickly understand your message without unnecessary details.</p>
+            </div>
+            
+            <div class="tip-card">
+                <h4><i class="fas fa-users"></i> Proper Addressing</h4>
+                <p>Use CC to keep relevant people informed and BCC to protect recipients’ privacy. This maintains professionalism and keeps communication organized.</p>
+            </div>
+            
+            <div class="tip-card">
+                <h4><i class="fas fa-clock"></i> Timely Responses</h4>
+                <p>Respond to emails promptly—ideally within 24 hours—to demonstrate reliability and respect for others’ time.</p>
+            </div>
+            
+            <div class="tip-card">
+                <h4><i class="fas fa-font"></i> Professional Language</h4>
+                <p>Avoid slang, emojis, or overly casual phrases in professional emails. Use full sentences, proper punctuation, and courteous expressions.</p>
+            </div>
+            
+            <div class="tip-card">
+                <h4><i class="fas fa-paperclip"></i> Attachments</h4>
+                <p>Always mention attachments in your email and double-check they are included before sending to prevent confusion or follow-up requests.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Key Takeaways -->
+<div class="guide-section" id="key-takeaways">
+    <div class="section-title">
+        <h2>Key Takeaways</h2>
+    </div>
+    
+    <div class="takeaways-container">
+        <div class="takeaway-card">
+            <div class="takeaway-icon">
+                <i class="fas fa-edit"></i>
+            </div>
+            <h4>Clear & Professional Writing</h4>
+            <p>I developed the ability to compose clear, well-structured, and professional emails tailored to different contexts, from workplace messages to personal correspondence.</p>
+        </div>
+        
+        <div class="takeaway-card">
+            <div class="takeaway-icon">
+                <i class="fas fa-scroll"></i>
+            </div>
+            <h4>Scenario Confidence</h4>
+            <p>Practicing a range of email types, from thank-you notes to apologies, boosted my confidence and flexibility in handling any communication scenario.</p>
+        </div>
+        
+        <div class="takeaway-card">
+            <div class="takeaway-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <h4>Respectful Communication</h4>
+            <p>Learning proper etiquette—such as keeping emails concise and responding promptly—enhanced my communication skills and showed respect for others’ time.</p>
+        </div>
+        
+        <div class="takeaway-card">
+            <div class="takeaway-icon">
+                <i class="fas fa-sort-alpha-down"></i>
+            </div>
+            <h4>Proper Organization</h4>
+            <p>The jumbled email activity reinforced my understanding of logical structure, ensuring my messages are easy to read and well-organized.</p>
+        </div>
+        
+        <div class="takeaway-card">
+            <div class="takeaway-icon">
+                <i class="fas fa-check-double"></i>
+            </div>
+            <h4>Quality Control</h4>
+            <p>I learned to proofread and refine my emails carefully, maintaining accuracy and politeness to create a positive impression on every reader.</p>
+        </div>
+        
+        <div class="takeaway-card">
+            <div class="takeaway-icon">
+                <i class="fas fa-comments"></i>
+            </div>
+            <h4>Effective Communication</h4>
+            <p>Mastering email etiquette strengthened my overall communication abilities and improved my professional image in both academic and career settings.</p>
+        </div>
+    </div>
+</div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="www.linkedin.com/in/thulaanchaly-aravinthan-ba1139368"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/thulaa11"><i class="fab fa-github"></i></a>
+            </div>
+            <p class="copyright">&copy; 2025 Thulanachaly Aravinthan. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenu.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        function updateThemeIcons(isLight) {
+            if (isLight) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        }
+        
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            updateThemeIcons(isLight);
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        }
+        
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            updateThemeIcons(true);
+        }
+        
+        themeToggle.addEventListener('click', toggleTheme);
+        
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                    const icon = mobileMenu.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scrollProgress');
+            if (scrollProgress) {
+                const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (window.scrollY / windowHeight) * 100;
+                scrollProgress.style.width = scrolled + '%';
+            }
+        });
+
+        // Fade-in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in, .guide-card, .takeaway-card').forEach(el => {
+            if (el.classList.contains('fade-in') || el.classList.contains('guide-card') || el.classList.contains('takeaway-card')) {
+                el.classList.add('fade-in');
+                observer.observe(el);
+            }
+        });
+
+        // Scroll to Top
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        if (scrollToTopBtn) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) scrollToTopBtn.classList.add('show');
+                else scrollToTopBtn.classList.remove('show');
+            });
+            scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Skills | Thulanachaly Aravinthan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+                /* Electric Purple & Blue Theme */
+                :root {
+            --primary: #0f0f23;
+            --secondary: #1a1a2e;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-secondary: #ec4899;
+            --text: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --card-bg: rgba(30, 30, 46, 0.8);
+            --glass: rgba(255, 255, 255, 0.05);
+            --shadow: rgba(0, 0, 0, 0.3);
+            --dark: #0f0f23;
+            --light: #f8fafc;
+        }
+
+        .light-mode {
+            --primary: #f4f9f9;
+            --secondary: #e0f2f1;
+            --accent: #14b8a6; /* Teal main */
+            --accent-light: #2dd4bf;
+            --accent-secondary: #fb7185; /* Coral pink */
+            --text: #0f172a;
+            --text-secondary: #475569;
+            --card-bg: #ffffff;
+            --glass: rgba(0, 0, 0, 0.05);
+            --shadow: rgba(0, 0, 0, 0.1);
+            --dark: #f4f9f9;
+            --light: #0f172a;
+        }
+
+        .light-mode body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(15, 15, 35, 0.8);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        header.scrolled {
+            padding: 1rem 0;
+            background: rgba(15, 15, 35, 0.95);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-light);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 20px;
+            padding: 8px 12px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            background-color: rgba(126, 87, 194, 0.2);
+            transform: rotate(20deg) scale(1.1);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+       .hero {
+            padding: 120px 0 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(126, 87, 194, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--text) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+        }
+
+        /* Buttons - Bright and High Contrast */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            color: white !important;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+            color: white !important;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white !important;
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Profile Image */
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        /* Learning Materials Section */
+        .learning-materials {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .learning-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .learning-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .learning-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+        }
+
+        .card-content h3 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .card-content p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .key-points {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .key-points li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .key-points li:before {
+            content: '•';
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        /* Key Takeaways Section */
+        .key-takeaways {
+            padding: 80px 0;
+            background-color: var(--primary);
+        }
+
+        .takeaways-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .takeaway-item {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px var(--shadow);
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .takeaway-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .takeaway-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .takeaway-content p {
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--light);
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Enhancements: Scroll progress, fade-in, scroll-to-top */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--light));
+            z-index: 10000;
+            transition: width 0.1s ease;
+        }
+        .fade-in { opacity: 0; transform: translateY(24px); transition: all 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .scroll-to-top {
+            position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px;
+            background-color: var(--accent); color: #fff; border: none; border-radius: 50%;
+            cursor: pointer; display: none; align-items: center; justify-content: center;
+            font-size: 1.1rem; box-shadow: 0 5px 15px var(--shadow); z-index: 999; transition: all 0.3s ease;
+        }
+        .scroll-to-top.show { display: flex; }
+        .scroll-to-top:hover { transform: translateY(-4px); background-color: var(--primary); }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px var(--shadow);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .takeaway-item {
+                flex-direction: column;
+            }
+            
+            .takeaway-icon {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">PS Portfolio<span>.</span></div>
+                <ul class="nav-links">
+                    <li><a href="index.html#journey">Home</a></li>
+                    <li><a href="#learning-materials">Learning Materials</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Professional Skills Development</h1>
+                <p>Exploring the essential skills and attributes that shape successful careers and ethical professional behavior</p>
+                <div class="hero-buttons">
+                    <a href="#learning-materials" class="btn btn-primary">Explore Materials</a>
+                    <a href="index.html" class="btn btn-outline">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Learning Materials Section -->
+<section id="learning-materials" class="learning-materials">
+    <div class="container">
+        <div class="section-title">
+            <h2>Learning Materials</h2>
+            <p>These materials helped me understand the key personal and professional qualities needed to succeed in the workplace.</p>
+        </div>
+
+        <div class="learning-grid">
+            <!-- Professional Skills -->
+            <div class="learning-card">
+                <div class="card-image">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div class="card-content">
+                    <h3><i class="fas fa-briefcase"></i> Professional Skills</h3>
+                    <p>Professional (soft) skills are non-technical abilities that help people work well with others and succeed in their careers.</p>
+                    <ul class="key-points">
+                        <li>Communication, teamwork, and problem-solving</li>
+                        <li>Adaptability, time management, and leadership</li>
+                        <li>Useful in all types of jobs and industries</li>
+                        <li>Improve collaboration and efficiency</li>
+                        <li>Lead to career growth and satisfaction</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Employability Skills -->
+            <div class="learning-card">
+                <div class="card-image">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="card-content">
+                    <h3><i class="fas fa-chart-line"></i> Employability Skills</h3>
+                    <p>Skills that make a person more attractive to employers and help them perform well in different work environments.</p>
+                    <ul class="key-points">
+                        <li>Critical thinking and communication</li>
+                        <li>Teamwork, adaptability, and leadership</li>
+                        <li>Good time management and organization</li>
+                        <li>Complement technical skills</li>
+                        <li>Help stand out in job interviews</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Values -->
+            <div class="learning-card">
+                <div class="card-image">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <div class="card-content">
+                    <h3><i class="fas fa-heart"></i> Values</h3>
+                    <p>Values are moral principles that guide our behavior and decisions at work and in life.</p>
+                    <ul class="key-points">
+                        <li>Honesty, respect, and integrity</li>
+                        <li>Responsibility, compassion, and fairness</li>
+                        <li>Encourage ethical behavior</li>
+                        <li>Build trust with colleagues and clients</li>
+                        <li>Lead to long-term professional success</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Beliefs -->
+            <div class="learning-card">
+                <div class="card-image">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="card-content">
+                    <h3><i class="fas fa-lightbulb"></i> Beliefs</h3>
+                    <p>Beliefs are personal views and thoughts that shape how we think, feel, and act in professional settings.</p>
+                    <ul class="key-points">
+                        <li>Growth mindset and self-confidence</li>
+                        <li>Positive thinking and motivation</li>
+                        <li>Awareness of personal biases</li>
+                        <li>Encourages resilience and persistence</li>
+                        <li>Inspires goal-oriented behavior</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Attitudes -->
+            <div class="learning-card">
+                <div class="card-image">
+                    <i class="fas fa-smile"></i>
+                </div>
+                <div class="card-content">
+                    <h3><i class="fas fa-users"></i> Attitudes</h3>
+                    <p>Attitudes show how we think and respond to situations — positive or negative — and affect how others see us.</p>
+                    <ul class="key-points">
+                        <li>Be positive and open-minded</li>
+                        <li>Show confidence, tolerance, and empathy</li>
+                        <li>Avoid negativity or prejudice</li>
+                        <li>Boost teamwork and collaboration</li>
+                        <li>Helps overcome challenges calmly</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Character -->
+            <div class="learning-card">
+                <div class="card-image">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="card-content">
+                    <h3><i class="fas fa-user-shield"></i> Character</h3>
+                    <p>Character reflects who we are through our actions — showing honesty, fairness, and respect in all situations.</p>
+                    <ul class="key-points">
+                        <li>Trustworthiness and reliability</li>
+                        <li>Respect and responsibility</li>
+                        <li>Fairness and kindness</li>
+                        <li>Earns trust and credibility</li>
+                        <li>Promotes ethical leadership</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Key Takeaways Section -->
+<section id="key-takeaways" class="key-takeaways">
+    <div class="container">
+        <div class="section-title">
+            <h2>Key Takeaways</h2>
+        </div>
+
+        <div class="takeaways-container">
+            <div class="takeaway-item">
+                <div class="takeaway-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="takeaway-content">
+                    <h3>Career Success Foundations</h3>
+                    <p>I learned that professional and employability skills are essential for career growth. They help me adapt to different roles and perform effectively in any job.</p>
+                </div>
+            </div>
+
+            <div class="takeaway-item">
+                <div class="takeaway-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <div class="takeaway-content">
+                    <h3>Ethical Professional Behavior</h3>
+                    <p>Understanding values, beliefs, attitudes, and character helps me make ethical choices and act responsibly in the workplace.</p>
+                </div>
+            </div>
+
+            <div class="takeaway-item">
+                <div class="takeaway-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="takeaway-content">
+                    <h3>Self-Awareness & Relationships</h3>
+                    <p>Pair and group activities improved my self-awareness and teamwork skills, helping me build better relationships with others.</p>
+                </div>
+            </div>
+
+            <div class="takeaway-item">
+                <div class="takeaway-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="takeaway-content">
+                    <h3>Continuous Skill Development</h3>
+                    <p>This session reminded me that learning never stops. Practicing these skills regularly will help me face real-world challenges confidently.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="www.linkedin.com/in/thulaanchaly-aravinthan-ba1139368"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/thulaa11"><i class="fab fa-github"></i></a>
+            </div>
+            <p class="copyright">&copy; 2025 Thulanachaly Aravinthan. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenu.querySelector('i');
+            if (icon) {
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            }
+        });
+        
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (header) {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }
+        });
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) {
+            const themeIcon = themeToggle.querySelector('i');
+            
+            function updateThemeIcons(isLight) {
+                if (themeIcon) {
+                    if (isLight) {
+                        themeIcon.classList.remove('fa-moon');
+                        themeIcon.classList.add('fa-sun');
+                    } else {
+                        themeIcon.classList.remove('fa-sun');
+                        themeIcon.classList.add('fa-moon');
+                    }
+                }
+            }
+            
+            function toggleTheme() {
+                document.body.classList.toggle('light-mode');
+                const isLight = document.body.classList.contains('light-mode');
+                updateThemeIcons(isLight);
+                localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            }
+            
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                updateThemeIcons(true);
+            }
+            
+            themeToggle.addEventListener('click', toggleTheme);
+        }
+        
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            scrollProgress.style.width = scrolled + '%';
+        });
+
+        // Fade-in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('section, .guide-card, .learning-card, .takeaway-item').forEach(el => {
+            el.classList.add('fade-in');
+            observer.observe(el);
+        });
+
+        // Scroll to Top
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) scrollToTopBtn.classList.add('show'); else scrollToTopBtn.classList.remove('show');
+        });
+        scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+</body>
+</html>
